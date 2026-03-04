@@ -5,9 +5,7 @@ const MOCK_USERS = [
     name: "Valaki Az",
     email: "valami@gmail.com",
     password: "password123",
-
   },
-
 ];
 
 // Simulált késleltetés (mintha hálózati kérés lenne)
@@ -18,7 +16,10 @@ export const login = async (email, password) => {
   await delay(800); // Szimuláljuk a hálózati késleltetést
 
   // Keressük meg a usert
-  const user = MOCK_USERS.find((u) => u.email === email);
+  // const user = MOCK_USERS.find((u) => u.email === email);
+  const user = await fetch("http://localhost:3000/users")
+    .then((res) => res.json())
+    .then((data) => data.find((u) => u.email === email));
 
   // Ha nincs ilyen user
   if (!user) {
@@ -43,11 +44,14 @@ export const login = async (email, password) => {
 };
 
 // Register függvény - szimulálja a backend register endpoint-ot
-export const register = async (name, email, password) => {
-  await delay(800); // Szimuláljuk a hálózati késleltetést
+export const register = async (name, email, phonenumber, password) => {
+  //await delay(800); // Szimuláljuk a hálózati késleltetést
 
   // Ellenőrizzük, hogy létezik-e már ilyen email
-  const existingUser = MOCK_USERS.find((u) => u.email === email);
+  //const existingUser = MOCK_USERS.find((u) => u.email === email);
+  const existingUser = await fetch("http://localhost:3000/users")
+    .then((res) => res.json())
+    .then((data) => data.find((u) => u.email === email));
 
   if (existingUser) {
     throw new Error("Ez az email cím már használatban van");
@@ -55,38 +59,49 @@ export const register = async (name, email, password) => {
 
   // Új user létrehozása
   const newUser = {
-    id: MOCK_USERS.length + 1,
     name,
     email,
+    phonenumber,
     password,
-
+    role: "CUSTOMER",
   };
+  console.log(newUser);
 
   // Mock adatbázishoz hozzáadjuk
-  MOCK_USERS.push(newUser);
-
-  return {
-    success: true,
-    message: "Sikeres regisztráció! Most már bejelentkezhetsz.",
-  };
+  //MOCK_USERS.push(newUser);
+  const response = await fetch("http://localhost:3000/users", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(newUser),
+  });
+  if (!response.ok) {
+    throw new Error("Hiba történt a regisztráció során");
+  } else {
+    return {
+      success: true,
+      message: "Sikeres regisztráció! Most már bejelentkezhetsz.",
+    };
+  }
 };
 
 // Get user by token - szimulálja a backend /users/me endpoint-ot
-export const getUserByToken = async (token) => {
-  await delay(500);
+// export const getUserByToken = async (token) => {
+//   await delay(500);
 
-  // Token formátum: mock-token-{userId}-{timestamp}
-  const userId = parseInt(token.split("-")[2]);
+//   // Token formátum: mock-token-{userId}-{timestamp}
+//   const userId = parseInt(token.split("-")[2]);
 
-  const user = MOCK_USERS.find((u) => u.id === userId);
+//   const user = MOCK_USERS.find((u) => u.id === userId);
 
-  if (!user) {
-    throw new Error("Érvénytelen token");
-  }
+//   if (!user) {
+//     throw new Error("Érvénytelen token");
+//   }
 
-  const { password: _, ...userWithoutPassword } = user;
-  return userWithoutPassword;
-};
+//   const { password: _, ...userWithoutPassword } = user;
+//   return userWithoutPassword;
+// };
 
 // Logout függvény - szimulálja a backend logout endpoint-ot
 export const logout = async () => {

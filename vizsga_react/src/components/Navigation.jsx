@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router";
-import { useAuth } from "../services/useAuth";
+import { useAuth } from "../contexts/AuthContext";
 
 function Navigation() {
    const { user, isAuthenticated, logout } = useAuth();
@@ -32,6 +32,14 @@ function Navigation() {
         >
           Dashboard
         </NavLink>
+          <NavLink
+            to="/szolgáltatások"
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
+          >
+            Szolgáltatások
+          </NavLink>
 
         <button onClick={handleLogout} className="btn btn-secondary">
           Kijelentkezés

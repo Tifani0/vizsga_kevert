@@ -4,8 +4,7 @@ import { useAuth } from "../contexts/AuthContext";
 
 function RegisterPage() {
     const [name, setName] = useState("");
-    const [felhasznalonev, setFelhasznalonev] = useState("");
-    const [telefonszam, setTelefonszam] = useState("");
+    const [phonenumber, setPhonenumber] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -69,12 +68,12 @@ const handleSubmit = async (e) => {
   setServerError("");
 
   try {
-    const result = await register(name, email, password);
+    const result = await register(name, email, phonenumber, password);
     setSuccessMessage(result.message);
 
     setTimeout(() => {
       navigate("/login");
-    }, 2000);
+    }, 8000);
   } catch (error) {
     setServerError(error.message);
   } finally {
@@ -111,35 +110,19 @@ const handleSubmit = async (e) => {
             {errors.name && <span className="error-text">{errors.name}</span>}
           </div>
           <div className="form-group">
-            <label htmlFor="felhasználónév">Felhasználónév</label>
-            <input type="text" id="felhasználónév" name="felhasznalonev"
-            value={felhasznalonev}
+            <label htmlFor="phonenumber">Telefonszám</label>
+            <input type="text" id="phonenumber"  name="phonenumber" value={phonenumber}
               onChange={(e) => {
-                setFelhasznalonev(e.target.value);
-                if (errors.felhasznalonev) {
-                  setErrors((prev) => ({ ...prev, felhasznalonev: "" }));
+                setPhonenumber(e.target.value);
+                if (errors.phonenumber) {
+                  setErrors((prev) => ({ ...prev, phonenumber: "" }));
                 }
               }}
-              className={errors.felhasznalonev ? "input-error" : ""}
-              placeholder="janosk123"
-              disabled={loading}
-            />
-            {errors.felhasznalonev && <span className="error-text">{errors.felhasznalonev}</span>}
-          </div>
-          <div className="form-group">
-            <label htmlFor="telefonszam">Telefonszám</label>
-            <input type="text" id="telefonszam"  name="telefonszam" value={telefonszam}
-              onChange={(e) => {
-                setTelefonszam(e.target.value);
-                if (errors.telefonszam) {
-                  setErrors((prev) => ({ ...prev, telefonszam: "" }));
-                }
-              }}
-              className={errors.telefonszam ? "input-error" : ""}
+              className={errors.phonenumber ? "input-error" : ""}
               placeholder="06 12 345 6789"
               disabled={loading}
             />
-            {errors.telefonszam && <span className="error-text">{errors.telefonszam}</span>} 
+            {errors.phonenumber && <span className="error-text">{errors.phonenumber}</span>} 
           </div>
           <div className="form-group">
             <label htmlFor="email">Email cím</label>

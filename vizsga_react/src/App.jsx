@@ -5,7 +5,11 @@ import authMiddleware from "./middleware/authMiddleware";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import DashboardPage from "./pages/DashboardPage";
-
+import Services from "./pages/Services";
+import Hairservices from "./pages/Hairservices";
+import ServicesBeauty from "./pages/Beautyservices";
+import ServicesNail from "./pages/Nailservices";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 
 // Router konfiguráció objektum-alapú route definíciókkal
@@ -35,7 +39,22 @@ const router = createBrowserRouter([
         path: "dashboard",
         element: <DashboardPage />,
       },
-      
+      {
+        path: "szolgáltatások",
+        element: <Services />,
+      },
+      {
+        path: "/fodraszok",
+        element: <Hairservices />,
+      },
+      {
+        path: "/kozmetikusok",
+        element: <ServicesBeauty />,
+      },
+      {
+        path: "/mukormosok",
+        element: <ServicesNail />,
+      },
     ],
   },
 
